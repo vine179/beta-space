@@ -1,0 +1,1612 @@
+/* ==========================================================================
+   Beta Space — landing page rebuild
+   Layout, type scale, colour and imagery follow the original design.
+   ========================================================================== */
+
+:root {
+  --cream: #fbf6ea;
+  --ink: #1a1917;
+  --muted: #80796b;
+  --pink: #f26daa;
+  --pink-soft: #f7b6d0;
+  --card: #fffaf1;
+  --card-border: #f1ece0;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --fade-edges: linear-gradient(
+    180deg,
+    #fbf6ea 0%,
+    rgba(251, 246, 234, 0.991615) 5.89%,
+    rgba(251, 246, 234, 0.967585) 10.69%,
+    rgba(251, 246, 234, 0.9296) 14.56%,
+    rgba(251, 246, 234, 0.879348) 17.67%,
+    rgba(251, 246, 234, 0.818519) 20.19%,
+    rgba(251, 246, 234, 0.7488) 22.28%,
+    rgba(251, 246, 234, 0.671881) 24.12%,
+    rgba(251, 246, 234, 0.589452) 25.88%,
+    rgba(251, 246, 234, 0.5032) 27.72%,
+    rgba(251, 246, 234, 0.414815) 29.81%,
+    rgba(251, 246, 234, 0.325985) 32.33%,
+    rgba(251, 246, 234, 0.2384) 35.44%,
+    rgba(251, 246, 234, 0.153748) 39.31%,
+    rgba(251, 246, 234, 0.0737185) 44.11%,
+    rgba(251, 246, 234, 0) 50%
+  );
+}
+
+/* Smooth scroll fallback when Lenis is not running. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.lenis) {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ---------------------------------- Fonts --------------------------------- */
+
+@font-face {
+  font-family: "Bayshore";
+  src: url("/assets/fonts/Bayshore.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Gambarino";
+  src: url("/assets/fonts/Gambarino-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/assets/fonts/IBMPlexMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/assets/fonts/IBMPlexMono-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------------------------------- Reset --------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--cream);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+
+img,
+svg {
+  display: block;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  background: transparent;
+  text-decoration: none;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  background: none;
+  appearance: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+::selection {
+  color: var(--ink);
+  background: var(--pink-soft);
+}
+
+/* ---------------------------------- Page ---------------------------------- */
+
+.page {
+  position: relative;
+  min-height: 100vh;
+  background-color: var(--cream);
+  overflow-x: clip;
+}
+
+/* ---------------------------------- Hero ---------------------------------- */
+
+.hero {
+  position: relative;
+  padding: 0 0 80px;
+  background-color: var(--cream);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  transform-origin: 50% 0%;
+  will-change: transform;
+}
+
+.hero__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transform-origin: 50% 0%;
+  will-change: transform;
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(251, 246, 234, 0) 45.83%, #fbf6ea 100%);
+}
+
+.sparkles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 1400px;
+  max-width: 100%;
+  height: 100%;
+  margin: 0 auto;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.sparkle {
+  position: absolute;
+}
+
+.sparkle svg {
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+}
+
+.sparkle:nth-child(1) {
+  top: 40vh;
+  left: 10vw;
+  transform: scale(1.1);
+}
+
+.sparkle:nth-child(2) {
+  top: 12vh;
+  left: 24vw;
+}
+
+.sparkle:nth-child(3) {
+  top: 24vh;
+  left: 36vw;
+  transform: scale(0.8);
+}
+
+.sparkle:nth-child(4) {
+  top: 56vh;
+  left: 18vw;
+  transform: scale(0.8);
+}
+
+.sparkle:nth-child(5) {
+  top: 40vh;
+  right: 10vw;
+  transform: scale(1.1);
+}
+
+.sparkle:nth-child(6) {
+  top: 12vh;
+  right: 24vw;
+}
+
+.sparkle:nth-child(7) {
+  top: 24vh;
+  right: 36vw;
+  transform: scale(0.8);
+}
+
+.sparkle:nth-child(8) {
+  top: 56vh;
+  right: 18vw;
+  transform: scale(0.8);
+}
+
+/* WebGL depth-map canvas layer, added inside each image frame. */
+.depth-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.header {
+  position: relative;
+  z-index: 3;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px;
+}
+
+.header__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #fdf3f8;
+}
+
+.header__logoIcon {
+  flex: 0 0 auto;
+}
+
+.header__logoText {
+  font-family: Gambarino, "Times New Roman", serif;
+  font-size: 27px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.header__links {
+  display: flex;
+  align-items: center;
+}
+
+.header__link {
+  position: relative;
+  font-family: "IBM Plex Mono", monospace;
+  color: #fdf3f8;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+.header__link::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -5px;
+  left: 0;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.header__link:hover::after,
+.header__link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.header__link + .header__link {
+  margin-left: 24px;
+}
+
+.header :focus-visible {
+  outline-color: #fff;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 3;
+  padding-top: 80px;
+  text-align: center;
+}
+
+.hero__subtitle {
+  font-family: Bayshore, "Brush Script MT", serif;
+  color: #fff;
+  text-shadow: 0 0 12px rgba(254, 255, 191, 0.5);
+  font-size: 72px;
+  line-height: 1;
+}
+
+.hero__title {
+  margin-bottom: 24px;
+  font-family: Gambarino, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: 96px;
+  color: #000746;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.hero__title .word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.hero__title .char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.hero__text {
+  max-width: 56ch;
+  margin: 0 auto 32px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 20px;
+  line-height: 1.5;
+  color: rgba(0, 7, 70, 0.5);
+}
+
+/* Hide the hero copy before first paint so the intro has no flash. */
+.js:not(.reduce-motion) .hero__subtitle,
+.js:not(.reduce-motion) .hero__title,
+.js:not(.reduce-motion) .hero__text,
+.js:not(.reduce-motion) .hero__cta,
+.js:not(.reduce-motion) .header__logo,
+.js:not(.reduce-motion) .header__link {
+  opacity: 0;
+}
+
+/* --------------------------------- Buttons -------------------------------- */
+
+.button {
+  position: relative;
+  display: inline-block;
+  padding: 10px 24px;
+  border: 4px solid var(--pink-soft);
+  border-radius: 12px;
+  color: #fff;
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 400;
+  font-size: 20px;
+  line-height: normal;
+  letter-spacing: -0.01em;
+  text-align: center;
+  background-color: var(--pink);
+  box-shadow: none;
+  will-change: transform;
+}
+
+.button:hover {
+  opacity: 0.86;
+}
+
+.button:active {
+  opacity: 1;
+}
+
+/* --------------------------------- Canvas --------------------------------- */
+
+.canvas {
+  max-width: 1400px;
+  margin: 0 auto 180px;
+}
+
+.canvas__box {
+  display: flex;
+  flex-flow: column;
+  align-items: center;
+  padding: 64px 0 48px;
+  border: 2px solid #fffdf4;
+  border-radius: 16px;
+  text-align: center;
+  background: #fffdf4 url("/assets/pattern.png") repeat center center;
+  overflow: hidden;
+}
+
+.canvas__icons {
+  display: flex;
+  margin-bottom: 120px;
+}
+
+.canvas__icon {
+  max-width: 120px;
+  padding: 8px;
+  border-radius: 8px;
+  background-color: #fff;
+  box-shadow:
+    0 2px 32px -16px rgba(0, 0, 0, 0.25),
+    0 2px 16px -8px rgba(0, 0, 0, 0.03);
+  overflow: hidden;
+  cursor: pointer;
+  line-height: 0;
+  will-change: transform;
+}
+
+.canvas__icon + .canvas__icon {
+  margin-left: 24px;
+}
+
+.canvas__icon img {
+  width: 100%;
+  border-radius: 8px;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.canvas__subtitle {
+  font-family: Bayshore, "Brush Script MT", serif;
+  color: var(--pink);
+  font-size: 48px;
+  line-height: 1.2;
+}
+
+.canvas__title {
+  margin-bottom: 200px;
+  font-family: Gambarino, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-align: center;
+  color: var(--ink);
+}
+
+.canvas__navigator {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 480px;
+  height: 64px;
+  margin-right: 8px;
+  padding: 8px;
+  border: 2px solid var(--card-border);
+  border-radius: 8px;
+  background-color: #fffffa;
+}
+
+.canvas__navigatorLogo {
+  flex: 0 0 auto;
+  margin-right: 8px;
+}
+
+.canvas__navigatorLogo img {
+  width: 40px;
+  height: 40px;
+}
+
+.canvas__navigatorInput {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  padding-left: 16px;
+  border-radius: 6px;
+  color: #808180;
+  font-family: "IBM Plex Mono", "Courier New", monospace;
+  font-size: 16px;
+  text-align: left;
+  background-color: #f9f7f3;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.navigator-text {
+  display: inline-block;
+  min-width: 0;
+}
+
+.navigator-caret {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 1.5px;
+  height: 1.15em;
+  margin-left: 3px;
+  background-color: #80818a;
+  animation: caret-blink 1.05s steps(1, end) infinite;
+}
+
+@keyframes caret-blink {
+  0%,
+  55% {
+    opacity: 1;
+  }
+  56%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ------------------------------- Own Your Data ----------------------------- */
+
+.data {
+  display: flex;
+  flex-flow: column;
+  align-items: center;
+  padding-bottom: 180px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.data__image,
+.teamwork__image {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  background-color: var(--cream);
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+}
+
+.data__image {
+  background-image: url("/assets/data.webp");
+}
+
+.data__image::before,
+.data__image::after,
+.teamwork__image::before,
+.teamwork__image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  background: var(--fade-edges);
+  pointer-events: none;
+}
+
+.data__image::after,
+.teamwork__image::after {
+  transform: rotate(-180deg);
+}
+
+.data__content {
+  position: relative;
+}
+
+.data__subtitle {
+  font-family: Bayshore, "Brush Script MT", serif;
+  color: #5c97b8;
+  font-size: 48px;
+  line-height: 1.2;
+}
+
+.data__title {
+  margin-bottom: 24px;
+  font-family: Gambarino, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-align: center;
+  color: var(--ink);
+}
+
+.data__title a {
+  transition: color 0.25s ease;
+}
+
+.data__title a:hover {
+  color: var(--pink);
+}
+
+.data__text {
+  max-width: 50ch;
+  margin: 0 auto 64px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 20px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: var(--muted);
+}
+
+.data__graphic {
+  display: flex;
+  justify-content: center;
+}
+
+.data__graphic img {
+  width: 789px;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------------------------------- Apps ---------------------------------- */
+
+.apps {
+  position: relative;
+  display: flex;
+  flex-flow: column;
+  align-items: center;
+  padding-bottom: 180px;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Cream fade over the lower half of the section. The button sits above it. */
+.apps::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(251, 246, 234, 0) 50%,
+    rgba(251, 246, 234, 0.00838519) 55.89%,
+    rgba(251, 246, 234, 0.0324148) 60.69%,
+    rgba(251, 246, 234, 0.0704) 64.56%,
+    rgba(251, 246, 234, 0.120652) 67.67%,
+    rgba(251, 246, 234, 0.181481) 70.19%,
+    rgba(251, 246, 234, 0.2512) 72.28%,
+    rgba(251, 246, 234, 0.328119) 74.12%,
+    rgba(251, 246, 234, 0.410548) 75.88%,
+    rgba(251, 246, 234, 0.4968) 77.72%,
+    rgba(251, 246, 234, 0.585185) 79.81%,
+    rgba(251, 246, 234, 0.674015) 82.33%,
+    rgba(251, 246, 234, 0.7616) 85.44%,
+    rgba(251, 246, 234, 0.846252) 89.31%,
+    rgba(251, 246, 234, 0.926281) 94.11%,
+    #fbf6ea 100%
+  );
+}
+
+.apps__image {
+  position: relative;
+  z-index: 2;
+  width: 696px;
+  max-width: 100%;
+  aspect-ratio: 696 / 403;
+}
+
+.apps__image img {
+  width: 100%;
+  height: auto;
+  transform-origin: 50% 60%;
+  will-change: transform;
+}
+
+/* With the anime.js flight active, the flying plane replaces the inline one. */
+.has-flight .apps__image img {
+  visibility: hidden;
+}
+
+.plane {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  display: none;
+  width: 696px;
+  max-width: calc(100vw - 32px);
+  perspective: 1200px;
+  pointer-events: none;
+}
+
+.has-flight .plane {
+  display: block;
+}
+
+.plane__flight {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.plane__bob {
+  transform-origin: 50% 55%;
+  will-change: transform;
+}
+
+.plane__bob img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 18px 22px rgba(70, 40, 20, 0.16));
+}
+
+.apps__subtitle {
+  position: relative;
+  z-index: 2;
+  font-family: Bayshore, "Brush Script MT", serif;
+  color: #c24c43;
+  font-size: 48px;
+  line-height: 1.2;
+}
+
+.apps__title {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 24px;
+  font-family: Gambarino, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-align: center;
+}
+
+.apps__text {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 64px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 20px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: var(--muted);
+}
+
+.apps__graphic {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 24px;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.apps__card {
+  display: block;
+  padding: 12px;
+  border: 4px solid var(--card-border);
+  border-radius: 12px;
+  background-color: var(--card);
+  text-align: left;
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+
+.apps__cardImage {
+  aspect-ratio: 1 / 1;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.apps__cardImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s var(--ease-out);
+}
+
+.apps__cardTitle {
+  margin-bottom: 8px;
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.apps__cardText {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 14px;
+  line-height: 1.35;
+  color: #8e8a82;
+}
+
+.apps__button {
+  z-index: 1000;
+}
+
+/* -------------------------------- Teamwork -------------------------------- */
+
+.teamwork {
+  display: flex;
+  flex-flow: column;
+  align-items: center;
+  padding-bottom: 180px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.teamwork__image {
+  background-image: url("/assets/teamwork.webp");
+}
+
+.teamwork__subtitle {
+  font-family: Bayshore, "Brush Script MT", serif;
+  font-size: 48px;
+  line-height: 1.2;
+  color: #a9678e;
+}
+
+.teamwork__title {
+  margin-bottom: 24px;
+  font-family: Gambarino, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-align: center;
+}
+
+.teamwork__text {
+  margin-bottom: 64px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 20px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: var(--muted);
+}
+
+.teamwork__graphic {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  width: 100%;
+  max-width: 1120px;
+}
+
+.teamwork__card {
+  padding: 24px;
+  border: 4px solid var(--card-border);
+  border-radius: 8px;
+  background-color: var(--card);
+  text-align: left;
+  will-change: transform;
+}
+
+.teamwork__cardIcons {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.teamwork__cardIcon {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  padding: 8px;
+  border: 2px solid var(--card-border);
+  border-radius: 8px;
+  background-color: var(--card);
+  will-change: transform;
+}
+
+.teamwork__cardIcon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.teamwork__cardIcon + .teamwork__cardIcon {
+  left: -24px;
+}
+
+.teamwork__cardTitle {
+  margin-bottom: 8px;
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 400;
+  font-size: 16px;
+  color: #8e8a82;
+}
+
+.teamwork__cardText {
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.35;
+  color: #1f1c16;
+}
+
+/* ------------------------------- Developers ------------------------------- */
+
+.developers {
+  position: relative;
+  padding: 180px 0;
+  text-align: center;
+  background-color: var(--cream);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Full-width frames, same treatment as the data and teamwork images:
+   cover-fit picture with cream fades on the top and bottom edges. */
+.developers__image,
+.vision__image {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  margin: 0;
+  overflow: hidden;
+  background-color: var(--cream);
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+}
+
+.developers__image {
+  z-index: 1;
+  background-image: url("/assets/developers.webp");
+}
+
+.vision__image {
+  background-image: url("/assets/vision.webp");
+}
+
+.developers__image::before,
+.developers__image::after,
+.vision__image::before,
+.vision__image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  background: var(--fade-edges);
+  pointer-events: none;
+}
+
+.developers__image::after,
+.vision__image::after {
+  transform: rotate(-180deg);
+}
+
+.developers__image img,
+.vision__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  will-change: transform;
+}
+
+.developers__content {
+  position: relative;
+  z-index: 1;
+  padding: 0 24px;
+}
+
+.developers__subtitle {
+  font-family: Bayshore, "Brush Script MT", serif;
+  color: #d3a52f;
+  font-size: 48px;
+  line-height: 1.2;
+}
+
+.developers__title {
+  margin-bottom: 24px;
+  color: var(--ink);
+  font-family: Gambarino, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-align: center;
+}
+
+.developers__text {
+  max-width: 48ch;
+  margin: 0 auto 40px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 20px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: var(--muted);
+}
+
+/* --------------------------------- Vision --------------------------------- */
+
+.vision {
+  padding-bottom: 180px;
+  text-align: center;
+  background-color: var(--cream);
+}
+
+.vision__content {
+  padding: 0 24px;
+}
+
+.vision__subtitle {
+  font-family: Bayshore, "Brush Script MT", serif;
+  color: #5b9fa9;
+  font-size: 48px;
+  line-height: 1.2;
+}
+
+.vision__title {
+  margin-bottom: 24px;
+  font-family: Gambarino, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-align: center;
+  color: var(--ink);
+}
+
+.vision__text {
+  max-width: 48ch;
+  margin: 0 auto 40px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 20px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: var(--muted);
+}
+
+/* --------------------------------- Footer --------------------------------- */
+
+/* Footer: same sky, depth parallax and stars as the hero. The top edge fades
+   in from the cream page, the lower part gets a cream veil behind the links. */
+.footer {
+  position: relative;
+  display: flex;
+  flex-flow: column;
+  justify-content: flex-end;
+  min-height: 620px;
+  color: var(--ink);
+  font-family: Bayshore, "Brush Script MT", serif;
+  font-size: 24px;
+  line-height: 1.25;
+  background-color: var(--cream);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.footer__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.footer__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  will-change: transform;
+}
+
+.footer__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    #fbf6ea 0%,
+    rgba(251, 246, 234, 0.8) 10%,
+    rgba(251, 246, 234, 0) 32%,
+    rgba(251, 246, 234, 0) 52%,
+    rgba(251, 246, 234, 0.62) 78%,
+    rgba(251, 246, 234, 0.94) 100%
+  );
+}
+
+.sparkles--footer {
+  z-index: 2;
+}
+
+.sparkles--footer .sparkle:nth-child(1) {
+  top: 10%;
+  left: 10vw;
+  transform: scale(1.1);
+}
+
+.sparkles--footer .sparkle:nth-child(2) {
+  top: 20%;
+  left: 24vw;
+}
+
+.sparkles--footer .sparkle:nth-child(3) {
+  top: 33%;
+  left: 37vw;
+  transform: scale(0.8);
+}
+
+.sparkles--footer .sparkle:nth-child(4) {
+  top: 7%;
+  left: 18vw;
+  transform: scale(0.8);
+}
+
+.sparkles--footer .sparkle:nth-child(5) {
+  top: 12%;
+  right: 10vw;
+  transform: scale(1.1);
+}
+
+.sparkles--footer .sparkle:nth-child(6) {
+  top: 25%;
+  right: 24vw;
+}
+
+.sparkles--footer .sparkle:nth-child(7) {
+  top: 38%;
+  right: 36vw;
+  transform: scale(0.8);
+}
+
+.sparkles--footer .sparkle:nth-child(8) {
+  top: 8%;
+  right: 18vw;
+  transform: scale(0.8);
+}
+
+.footer__inner {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px 64px;
+}
+
+.footer__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  color: var(--ink);
+}
+
+.footer__logoIcon {
+  flex: 0 0 auto;
+}
+
+.footer__logoText {
+  font-family: Gambarino, "Times New Roman", serif;
+  font-size: 34px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.footer__social {
+  display: flex;
+}
+
+.footer__socialIcon {
+  display: block;
+  line-height: 0;
+}
+
+.footer__socialIcon + .footer__socialIcon {
+  margin-left: 8px;
+}
+
+.footer__socialIcon--stroke svg path {
+  stroke: var(--ink);
+  transition: stroke 0.3s ease;
+}
+
+.footer__socialIcon--stroke:hover svg path {
+  stroke: var(--pink);
+}
+
+.footer__socialIcon--fill svg path {
+  fill: var(--ink);
+  transition: fill 0.3s ease;
+}
+
+.footer__socialIcon--fill:hover svg path {
+  fill: var(--pink);
+}
+
+.footer__right {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+}
+
+.footer__title {
+  margin-bottom: 8px;
+  color: var(--ink);
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+.footer__link {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--ink);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  transition: color 0.25s ease;
+}
+
+.footer__link:hover {
+  color: var(--pink);
+}
+
+/* ---------------------------------- Toast --------------------------------- */
+
+.toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  z-index: 3000;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: max-content;
+  max-width: min(540px, calc(100vw - 32px));
+  padding: 14px 20px 14px 16px;
+  border: 2px solid var(--card-border);
+  border-radius: 14px;
+  color: var(--ink);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  background-color: #fffdf7;
+  box-shadow:
+    0 18px 48px -22px rgba(34, 24, 16, 0.35),
+    0 4px 12px -6px rgba(34, 24, 16, 0.12);
+  opacity: 0;
+  transform: translate(-50%, 16px) scale(0.97);
+  pointer-events: none;
+  transition:
+    opacity 0.35s ease,
+    transform 0.45s var(--ease-out);
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+.toast__dot {
+  flex: 0 0 auto;
+  width: 10px;
+  height: 10px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background-color: var(--pink);
+  box-shadow: 0 0 0 3px rgba(242, 109, 170, 0.16);
+}
+
+/* --------------------------- Motion-only niceties -------------------------- */
+
+@media (hover: hover) and (pointer: fine) {
+  .apps__card:hover .apps__cardImage img,
+  .apps__card:focus-visible .apps__cardImage img {
+    transform: scale(1.07) rotate(-1.5deg);
+  }
+}
+
+.reduce-motion .navigator-caret {
+  animation: none;
+}
+
+.reduce-motion .toast {
+  transition: none;
+}
+
+/* ------------------------------- Breakpoints ------------------------------- */
+
+@media screen and (max-width: 1120px) {
+  .sparkles {
+    display: none;
+  }
+
+  .apps__graphic {
+    padding: 0 24px;
+  }
+
+  .teamwork__graphic {
+    padding: 0 24px;
+  }
+
+  .footer__inner {
+    flex-flow: column;
+  }
+
+  .footer__left {
+    margin-bottom: 40px;
+  }
+}
+
+@media screen and (max-width: 992px) {
+  .footer__right {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .header {
+    padding: 24px;
+  }
+
+  .header__link {
+    font-size: 14px;
+  }
+
+  .header__link + .header__link {
+    margin-left: 16px;
+  }
+
+  .hero__content {
+    padding: 80px 24px 0;
+  }
+
+  .hero__subtitle {
+    font-size: 48px;
+  }
+
+  .hero__title {
+    font-size: 56px;
+  }
+
+  .hero__text {
+    font-size: 14px;
+  }
+
+  .button {
+    font-size: 16px;
+  }
+
+  .canvas {
+    margin-bottom: 120px;
+    padding: 0 24px;
+  }
+
+  .canvas__box {
+    padding: 24px 0 32px;
+    font-size: 32px;
+  }
+
+  .canvas__icons {
+    margin-bottom: 80px;
+  }
+
+  .canvas__icon {
+    max-width: 64px;
+    padding: 4px;
+  }
+
+  .canvas__icon + .canvas__icon {
+    margin-left: 8px;
+  }
+
+  .canvas__subtitle {
+    font-size: 32px;
+  }
+
+  .canvas__title {
+    margin-bottom: 48px;
+    font-size: 32px;
+  }
+
+  .canvas__navigator {
+    max-width: 80%;
+    height: 56px;
+  }
+
+  .canvas__navigatorLogo img {
+    width: 34px;
+    height: 34px;
+  }
+
+  .canvas__navigatorInput {
+    padding-left: 12px;
+    font-size: 14px;
+  }
+
+  .data__image {
+    height: 300px;
+  }
+
+  .data__content {
+    padding: 0 24px;
+  }
+
+  .data__subtitle {
+    font-size: 32px;
+  }
+
+  .data__title {
+    margin-bottom: 16px;
+    font-size: 32px;
+  }
+
+  .data__text {
+    margin-bottom: 32px;
+    font-size: 14px;
+  }
+
+  .apps {
+    padding-bottom: 120px;
+  }
+
+  .apps__subtitle {
+    font-size: 32px;
+  }
+
+  .apps__title {
+    margin-bottom: 16px;
+    font-size: 32px;
+  }
+
+  .apps__text {
+    margin-bottom: 32px;
+    font-size: 14px;
+  }
+
+  .apps__graphic {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 0 24px;
+  }
+
+  .apps__card {
+    font-size: 14px;
+  }
+
+  .teamwork {
+    padding-bottom: 120px;
+  }
+
+  .teamwork__image {
+    height: 300px;
+  }
+
+  .developers__image,
+  .vision__image {
+    height: 300px;
+  }
+
+  .teamwork__subtitle {
+    font-size: 32px;
+  }
+
+  .teamwork__title {
+    margin-bottom: 16px;
+    font-size: 32px;
+  }
+
+  .teamwork__text {
+    margin-bottom: 32px;
+    font-size: 14px;
+  }
+
+  .teamwork__graphic {
+    grid-template-columns: repeat(1, 1fr);
+    gap: 16px;
+  }
+
+  .developers {
+    padding: 120px 0;
+  }
+
+  .developers__subtitle {
+    font-size: 32px;
+  }
+
+  .developers__title {
+    margin-bottom: 16px;
+    font-size: 32px;
+  }
+
+  .developers__text {
+    margin-bottom: 32px;
+    font-size: 14px;
+  }
+
+  .vision {
+    padding-bottom: 120px;
+  }
+
+  .vision__subtitle {
+    font-size: 32px;
+  }
+
+  .vision__title {
+    margin-bottom: 16px;
+    font-size: 32px;
+  }
+
+  .vision__text {
+    margin-bottom: 32px;
+    font-size: 14px;
+  }
+
+  .footer {
+    min-height: 0;
+  }
+
+  .footer__inner {
+    padding: 300px 24px 56px;
+  }
+
+  .footer__logo {
+    margin-bottom: 20px;
+  }
+
+  .footer__logoIcon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .footer__logoText {
+    font-size: 28px;
+  }
+
+  .footer__title {
+    font-size: 26px;
+  }
+
+  .footer__link {
+    font-size: 14px;
+  }
+}
+
+@media screen and (max-width: 420px) {
+  .hero__subtitle {
+    font-size: 42px;
+  }
+
+  .hero__title {
+    font-size: 48px;
+  }
+
+  .apps__text,
+  .teamwork__text {
+    padding: 0 24px;
+  }
+
+  .apps__text br,
+  .teamwork__text br {
+    display: none;
+  }
+
+  .teamwork__cardTitle,
+  .teamwork__cardText {
+    font-size: 15px;
+  }
+
+  .toast {
+    bottom: 16px;
+    font-size: 13px;
+  }
+}
