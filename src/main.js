@@ -281,25 +281,28 @@ if (!reduceMotion) {
    fallback below takes over.
    ------------------------------------------------------------------------- */
 
+// Public files live under the deploy base (the repo path on GitHub Pages).
+const asset = (file) => `${import.meta.env.BASE_URL}assets/${file}`;
+
 const depthScenes = [
   {
     trigger: ".hero",
     target: ".hero__bg",
-    image: "/assets/hero.webp",
+    image: asset("hero.webp"),
     vertical: 0.55,
     luma: 0.35,
     zoom: 1.1,
     scrollAmount: 0.24,
     pointerAmount: 0.03,
   },
-  { trigger: ".data__image", target: ".data__image", image: "/assets/data.webp", vertical: 1.05, luma: 0.55 },
-  { trigger: ".teamwork__image", target: ".teamwork__image", image: "/assets/teamwork.webp", vertical: 1.1, luma: 0.45 },
-  { trigger: ".developers", target: ".developers__image", image: "/assets/developers.webp", vertical: 0.65, luma: 0.8 },
-  { trigger: ".vision", target: ".vision__image", image: "/assets/vision.webp", vertical: 1.0, luma: 0.6 },
+  { trigger: ".data__image", target: ".data__image", image: asset("data.webp"), vertical: 1.05, luma: 0.55 },
+  { trigger: ".teamwork__image", target: ".teamwork__image", image: asset("teamwork.webp"), vertical: 1.1, luma: 0.45 },
+  { trigger: ".developers", target: ".developers__image", image: asset("developers.webp"), vertical: 0.65, luma: 0.8 },
+  { trigger: ".vision", target: ".vision__image", image: asset("vision.webp"), vertical: 1.0, luma: 0.6 },
   {
     trigger: ".footer",
     target: ".footer__bg",
-    image: "/assets/hero.webp",
+    image: asset("hero.webp"),
     vertical: 0.55,
     luma: 0.35,
     zoom: 1.1,
